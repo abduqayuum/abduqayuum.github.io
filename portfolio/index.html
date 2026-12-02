@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Work — Abduqayum Shokirov</title>
+<meta name="description" content="Selected videos by Abduqayum Shokirov, videographer &amp; editor in Istanbul.">
+<meta property="og:title" content="My Work — Abduqayum Shokirov">
+<meta property="og:image" content="https://abduqayuum.github.io/portfolio/media/plita.jpg">
+<meta name="theme-color" content="#0b1414">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root {
+  --bg: #0b1414; --surface: #111f1e; --ink: #e8f0ee; --muted: #9fb3af; --line: #22322f;
+  --sun: #f0a845; --on-sun: #1b1307; --frame: #000;
+  --font-display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --r: 14px;
+}
+* { box-sizing: border-box; }
+html { color-scheme: dark; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-display); -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 28px 16px 56px; padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
+h1 { margin: 0; font-size: clamp(1.7rem, 5vw, 2.6rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; }
+.by { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.rec { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #e5483b; margin-right: 8px; box-shadow: 0 0 0 4px rgba(229,72,59,.18); vertical-align: 1px; }
+
+.grid { display: grid; gap: 12px; }
+.vertical { grid-template-columns: repeat(2, 1fr); }
+.wide { grid-template-columns: 1fr; margin-top: 12px; }
+@media (min-width: 760px) {
+  .grid { gap: 18px; }
+  .vertical { grid-template-columns: repeat(4, 1fr); }
+  .wide { grid-template-columns: repeat(2, 1fr); margin-top: 18px; }
+}
+
+.clip { position: relative; border-radius: var(--r); overflow: hidden; background: var(--frame); border: 1px solid var(--line); }
+.vertical .clip { aspect-ratio: 9 / 16; }
+.wide .clip { aspect-ratio: 16 / 9; }
+.clip video { display: block; width: 100%; height: 100%; object-fit: contain; background: var(--frame); }
+.vertical .clip video { object-fit: cover; }
+.vertical .clip.playing video { object-fit: contain; }
+
+.play { position: absolute; inset: 0; display: grid; place-items: center; border: 0; padding: 0; margin: 0; background: linear-gradient(to top, rgba(0,0,0,.35), rgba(0,0,0,0) 45%); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.play span { width: 64px; height: 64px; border-radius: 50%; background: var(--sun); display: grid; place-items: center; box-shadow: 0 10px 30px rgba(0,0,0,.45); transition: transform .15s ease; }
+.play span::before { content: ""; margin-left: 5px; border-style: solid; border-width: 11px 0 11px 18px; border-color: transparent transparent transparent var(--on-sun); }
+.play:hover span, .play:focus-visible span { transform: scale(1.08); }
+.play:focus-visible { outline: 3px solid var(--sun); outline-offset: -3px; }
+.clip.playing .play { display: none; }
+.clip.loading::after { content: ""; position: absolute; top: 50%; left: 50%; width: 40px; height: 40px; margin: -20px; border-radius: 50%; border: 3px solid rgba(255,255,255,.25); border-top-color: var(--sun); animation: spin .8s linear infinite; pointer-events: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* reserved for later: reviews / case studies */
+#later:empty { display: none; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>My Work</h1>
+    <span class="by"><i class="rec"></i>Abduqayum Shokirov</span>
+  </header>
+
+  <section class="grid vertical" aria-label="Vertical videos">
+    <div class="clip"><video src="media/plita.mp4" poster="media/plita.jpg" preload="none" playsinline></video><button class="play" aria-label="Play video 1"><span></span></button></div>
+    <div class="clip"><video src="media/stalba.mp4" poster="media/stalba.jpg" preload="none" playsinline></video><button class="play" aria-label="Play video 2"><span></span></button></div>
+    <div class="clip"><video src="media/reel-a.mp4" poster="media/reel-a.jpg" preload="none" playsinline></video><button class="play" aria-label="Play video 3"><span></span></button></div>
+    <div class="clip"><video src="media/reel-b.mp4" poster="media/reel-b.jpg" preload="none" playsinline></video><button class="play" aria-label="Play video 4"><span></span></button></div>
+  </section>
+
+  <section class="grid wide" aria-label="Horizontal videos">
+    <div class="clip"><video src="media/nur.mp4" poster="media/nur.jpg" preload="none" playsinline></video><button class="play" aria-label="Play video 5"><span></span></button></div>
+    <div class="clip"><video src="media/fd.mp4" poster="media/fd.jpg" preload="none" playsinline></video><button class="play" aria-label="Play video 6"><span></span></button></div>
+  </section>
+
+  <section id="later"></section>
+</main>
+
+<script>
+// One tap = play with sound. Only one video plays at a time.
+const videos = [...document.querySelectorAll('.clip video')];
+document.querySelectorAll('.clip').forEach(clip => {
+  const v = clip.querySelector('video');
+  clip.querySelector('.play').addEventListener('click', () => {
+    clip.classList.add('playing', 'loading');
+    v.controls = true;
+    v.muted = false;
+    v.play().catch(() => { v.muted = true; v.play(); });
+  });
+  v.addEventListener('playing', () => clip.classList.remove('loading'));
+  v.addEventListener('waiting', () => clip.classList.add('loading'));
+  v.addEventListener('play', () => videos.forEach(o => { if (o !== v) o.pause(); }));
+});
+</script>
+</body>
+</html>
