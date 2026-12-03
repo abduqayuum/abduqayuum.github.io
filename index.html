@@ -174,8 +174,13 @@ section { padding-block: clamp(64px, 9vw, 112px); }
 .mq-wrap { -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .marquee ul { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--gap); }
 .chip { display: inline-flex; align-items: center; gap: 12px; padding: 8px 20px 8px 8px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); white-space: nowrap; font-weight: 700; font-size: 0.95rem; }
-.chip img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; flex: none; border: 1px solid var(--line); }
+.chip img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex: none; border: 1px solid var(--line); }
 .chip small { display: block; font-weight: 500; font-size: 0.78rem; color: var(--muted); }
+a.chip { color: inherit; text-decoration: none; transition: border-color .2s, transform .2s; }
+a.chip:hover, a.chip:focus-visible { border-color: var(--sun); transform: translateY(-2px); }
+.play { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--sun); color: var(--ink-black); font-size: 0.62rem; padding-left: 2px; flex: none; }
+.wins a { display: inline-flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; }
+.wins .play { width: 22px; height: 22px; font-size: 0.55rem; }
 @keyframes slide { to { transform: translateX(calc(-50% - var(--gap) / 2)); } }
 @media (prefers-reduced-motion: reduce) {
   .marquee { animation: none; width: auto; flex-wrap: wrap; justify-content: center; }
@@ -187,8 +192,8 @@ section { padding-block: clamp(64px, 9vw, 112px); }
 .wins li { display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 6px; border-radius: 999px; background: var(--sun-soft); color: var(--sun-ink); font-size: 0.9rem; font-weight: 700; }
 .wins img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
 @media (max-width: 760px) {
-  .chip { font-size: 0.88rem; padding-right: 16px; }
-  .chip img { width: 38px; height: 38px; }
+  .chip { font-size: 0.95rem; padding-right: 18px; }
+  .chip img { width: 52px; height: 52px; }
 }
 
 /* pain */
@@ -229,8 +234,8 @@ section { padding-block: clamp(64px, 9vw, 112px); }
 
 /* about */
 .about { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
-.about img { width: 100%; max-width: 420px; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 35%; border-radius: 24px; box-shadow: 14px 14px 0 var(--sun); }
-@media (max-width: 760px) { .about img { max-width: 220px; margin-inline: 0 auto; box-shadow: 8px 8px 0 var(--sun); } .facts span { font-size: 0.82rem; } }
+.about img { width: 100%; height: auto; max-width: 420px; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 35%; border-radius: 24px; box-shadow: 14px 14px 0 var(--sun); }
+@media (max-width: 760px) { .about img { max-width: 300px; margin-inline: auto; box-shadow: 8px 8px 0 var(--sun); } .facts span { font-size: 0.82rem; } }
 .about .txt { display: grid; gap: 16px; }
 .about .txt p { font-size: 1.08rem; }
 .facts { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -363,7 +368,7 @@ footer { padding-block: 26px 40px; color: var(--night-muted); font-size: 0.88rem
       <div>
         <span class="kicker"><span class="rec" aria-hidden="true"></span>Istanbuldagi o'zbek bizneslari uchun</span>
         <h1>Instagramingiz <em>mijoz olib kelsin.</em></h1>
-        <p class="lead">Oyiga 15 ta professional Reels. Suratga olish va montaj mendan.</p>
+        <p class="lead">Biznesingiz yoki shaxsiy brendingiz uchun professional videograf xizmati.</p>
         <div class="actions">
           <a class="btn btn-sun" href="https://t.me/abduqayumshokirov" data-tg="Assalomu alaykum! Biznesim uchun 10 ta Reels g'oyasini olmoqchiman." target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.4 3.6 2.9 10.7c-1.3.5-1.2 1.3-.2 1.6l4.7 1.5 1.8 5.6c.2.7.4.9.9.9.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8L23 4.9c.3-1.3-.5-1.9-1.6-1.3zM9.6 14.2l8.7-7.9c.4-.3 0-.5-.5-.2l-10.6 6.7"/></svg>
@@ -390,27 +395,27 @@ footer { padding-block: 26px 40px; color: var(--night-muted); font-size: 0.88rem
   </div>
   <div class="mq-wrap">
     <div class="marquee"><ul>
-      <li class="chip"><img src="assets/clients/abdukarim-mirzayev.jpg" alt="" width="44" height="44">Abdukarim Mirzayev</li>
-      <li class="chip"><img src="assets/clients/milliy-tv.jpg" alt="" width="44" height="44">Milliy TV</li>
-      <li class="chip"><img src="assets/clients/registon-tv.jpg" alt="" width="44" height="44">Registon TV</li>
-      <li class="chip"><img src="assets/clients/yoshlar-agentligi.jpg" alt="" width="44" height="44">Yoshlar ishlari agentligi</li>
-      <li class="chip"><img src="assets/clients/shayx-akademiyasi.jpg" alt="" width="44" height="44">Shayx Muhammad Sodiq Akademiyasi</li>
-      <li class="chip"><img src="assets/clients/sodiq-school.jpg" alt="" width="44" height="44">Sodiq School</li>
-      <li class="chip"><img src="assets/clients/ikrom-sharif.jpg" alt="" width="44" height="44">Ikrom Sharif</li>
+      <li><a class="chip" href="https://www.youtube.com/watch?v=NXH7_u1CydU" target="_blank" rel="noopener"><img src="assets/clients/abdukarim-mirzayev.jpg" alt="" width="44" height="44">Abdukarim Mirzayev<span class="play" aria-hidden="true">▶</span></a></li>
+      <li><a class="chip" href="https://www.youtube.com/watch?v=zlJHMBVfV-k" target="_blank" rel="noopener"><img src="assets/clients/milliy-tv.jpg" alt="" width="44" height="44">Milliy TV<span class="play" aria-hidden="true">▶</span></a></li>
+      <li><a class="chip" href="https://www.youtube.com/watch?v=zlJHMBVfV-k" target="_blank" rel="noopener"><img src="assets/clients/registon-tv.jpg" alt="" width="44" height="44">Registon TV<span class="play" aria-hidden="true">▶</span></a></li>
+      <li><a class="chip" href="https://abduqayuum.github.io/portfolio/media/reel-a.mp4" target="_blank" rel="noopener"><img src="assets/clients/yoshlar-agentligi.jpg" alt="" width="44" height="44">Yoshlar ishlari agentligi<span class="play" aria-hidden="true">▶</span></a></li>
+      <li><a class="chip" href="https://www.youtube.com/watch?v=z8Q5-1GEaIE" target="_blank" rel="noopener"><img src="assets/clients/shayx-akademiyasi.jpg" alt="" width="44" height="44">Shayx Muhammad Sodiq Akademiyasi<span class="play" aria-hidden="true">▶</span></a></li>
+      <li><a class="chip" href="https://www.youtube.com/watch?v=8OMcPjs37w8" target="_blank" rel="noopener"><img src="assets/clients/sodiq-school.jpg" alt="" width="44" height="44">Sodiq School<span class="play" aria-hidden="true">▶</span></a></li>
+      <li><a class="chip" href="https://www.youtube.com/watch?v=96a9TBg6YPw" target="_blank" rel="noopener"><img src="assets/clients/ikrom-sharif.jpg" alt="" width="44" height="44">Ikrom Sharif<span class="play" aria-hidden="true">▶</span></a></li>
     </ul></div>
     <div class="marquee rev"><ul>
-      <li class="chip"><img src="assets/clients/charx-marketing.jpg" alt="" width="44" height="44">Charx Marketing agentligi</li>
-      <li class="chip"><img src="assets/clients/mfaktor.jpg" alt="" width="44" height="44">MFaktor</li>
-      <li class="chip"><img src="assets/clients/muhammadali-eshonqulov.jpg" alt="" width="44" height="44">Muhammadali Eshonqulov</li>
-      <li class="chip"><img src="assets/clients/rivoj-98.jpg" alt="" width="44" height="44">Rivoj 98</li>
-      <li class="chip"><img src="assets/clients/milliy-tv.jpg" alt="" width="44" height="44">Milliy TV</li>
-      <li class="chip"><img src="assets/clients/registon-tv.jpg" alt="" width="44" height="44">Registon TV</li>
+      <li><a class="chip" href="https://abduqayuum.github.io/portfolio/media/reel-b.mp4" target="_blank" rel="noopener"><img src="assets/clients/charx-marketing.jpg" alt="" width="44" height="44">Charx Marketing agentligi<span class="play" aria-hidden="true">▶</span></a></li>
+      <li><a class="chip" href="https://www.youtube.com/watch?v=k8joAU0znKo" target="_blank" rel="noopener"><img src="assets/clients/mfaktor.jpg" alt="" width="44" height="44">MFaktor<span class="play" aria-hidden="true">▶</span></a></li>
+      <li><a class="chip" href="https://www.youtube.com/watch?v=EYyxiS10Nxs" target="_blank" rel="noopener"><img src="assets/clients/muhammadali-eshonqulov.jpg" alt="" width="44" height="44">Muhammadali Eshonqulov<span class="play" aria-hidden="true">▶</span></a></li>
+      <li><a class="chip" href="https://abduqayuum.github.io/portfolio/media/stalba.mp4" target="_blank" rel="noopener"><img src="assets/clients/rivoj-98.jpg" alt="" width="44" height="44">Rivoj 98<span class="play" aria-hidden="true">▶</span></a></li>
+      <li><a class="chip" href="https://www.youtube.com/watch?v=zlJHMBVfV-k" target="_blank" rel="noopener"><img src="assets/clients/milliy-tv.jpg" alt="" width="44" height="44">Milliy TV<span class="play" aria-hidden="true">▶</span></a></li>
+      <li><a class="chip" href="https://www.youtube.com/watch?v=zlJHMBVfV-k" target="_blank" rel="noopener"><img src="assets/clients/registon-tv.jpg" alt="" width="44" height="44">Registon TV<span class="play" aria-hidden="true">▶</span></a></li>
     </ul></div>
   </div>
   <div class="inner">
     <ul class="wins">
-      <li><img src="assets/clients/najot-talim.jpg" alt="" width="32" height="32" loading="lazy">Najot Ta'limda spiker</li>
-      <li><img src="assets/clients/subyektiv.jpg" alt="" width="32" height="32" loading="lazy">Subyektiv loyihasida ishtirok</li>
+      <li><a href="https://t.me/najottalim/10551" target="_blank" rel="noopener"><img src="assets/clients/najot-talim.jpg" alt="" width="32" height="32" loading="lazy">Najot Ta'limda spiker<span class="play" aria-hidden="true">▶</span></a></li>
+      <li><a href="https://www.youtube.com/watch?v=zFPb55Y7ixg&amp;t=3095s" target="_blank" rel="noopener"><img src="assets/clients/subyektiv.jpg" alt="" width="32" height="32" loading="lazy">Subyektiv loyihasida ishtirok<span class="play" aria-hidden="true">▶</span></a></li>
     </ul>
   </div>
 </section>
@@ -419,14 +424,14 @@ footer { padding-block: 26px 40px; color: var(--night-muted); font-size: 0.88rem
 <section>
   <div class="inner">
     <div class="head">
-      <span class="kicker">Siz nima olasiz</span>
-      <h2>Siz biznes bilan bandsiz, sahifangiz ketaveradi.</h2>
+      <span class="kicker">Siz nimalarga ega bo'lasiz?</span>
+      <h2>Siz bemalol biznesingiz bilan shug'ullanavering, sahifangizni biz yuritamiz.</h2>
     </div>
     <div class="values">
-      <div class="value"><div class="vhead"><span class="vicon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 8.5v7l6-3.5z"/></svg></span><b>15 ta</b></div><h3>sifatli Reels har oy</h3><p>Professional kamerada olingan. Sahifangiz hech qachon bo'sh turmaydi.</p></div>
-      <div class="value"><div class="vhead"><span class="vicon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg></span><b>10 yil</b></div><h3>tajriba</h3><p>Siz bilan ko'p yillik tajribaga ega videograf va montajchi ishlaydi.</p></div>
-      <div class="value"><div class="vhead"><span class="vicon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg></span><b>4K</b></div><h3>professional texnika</h3><p>Professional kamera, mikrofon va yorug'lik bilan suratga olinadi va montaj qilinadi.</p></div>
-      <div class="value"><div class="vhead"><span class="vicon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><b>Ko'p ko'rish</b></div><h3>uchun tuzilgan</h3><p>Birinchi soniyadan e'tiborni tortadigan, oxirigacha ko'riladigan Reels.</p></div>
+      <div class="value"><div class="vhead"><span class="vicon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 8.5v7l6-3.5z"/></svg></span><b>15 ta</b></div><h3>sifatli Reels har oy</h3><p>Hammasini professional kamerada olamiz. Sahifangiz hech qachon bo'sh qolmaydi.</p></div>
+      <div class="value"><div class="vhead"><span class="vicon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg></span><b>10 yil</b></div><h3>tajriba</h3><p>Siz bilan 10 yildan beri shu ishda yurgan videograf va montajchi ishlaydi.</p></div>
+      <div class="value"><div class="vhead"><span class="vicon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg></span><b>4K</b></div><h3>professional texnika</h3><p>Professional kamera, mikrofon va yorug'lik bilan suratga olamiz, keyin chiroyli qilib montaj qilamiz.</p></div>
+      <div class="value"><div class="vhead"><span class="vicon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><b>Ko'proq ko'rish</b></div><h3>uchun tayyorlanadi</h3><p>Birinchi soniyadanoq qiziqtiradigan va oxirigacha tomosha qildiradigan Reels.</p></div>
     </div>
   </div>
 </section>
@@ -438,7 +443,8 @@ footer { padding-block: 26px 40px; color: var(--night-muted); font-size: 0.88rem
     <div class="txt">
       <span class="kicker">Men kimman</span>
       <h2>Abduqayum Shokirov</h2>
-      <p>Ko'p yillik tajribaga ega videograf. 2013-yildan beri suratga olaman va montaj qilaman. Endi Istanbuldagi o'zbek bizneslari uchun Reels tayyorlayman.</p>
+      <p>Kamera bilan ishlashni 2013-yilda, maktabda o'qib yurgan paytimda boshlaganman. Shundan beri suratga olaman va montaj qilaman. Registon TV'da operator va montajchi bo'lib ishladim, filmlar va reklama roliklar ustida ishladim. Ulardan biri hatto Germaniyadagi xalqaro ko'rgazmada namoyish qilindi.</p>
+      <p>Endi shu tajribamni Istanbuldagi o'zbek bizneslari uchun ishlataman: sahifangizni jonlantiradigan, sotuvga yordam beradigan Reels tayyorlayman.</p>
       <div class="facts">
         <span>2013-yildan beri</span>
         <span>Registon TV · operator, montaj</span>
@@ -455,18 +461,18 @@ footer { padding-block: 26px 40px; color: var(--night-muted); font-size: 0.88rem
   <div class="inner">
     <div class="head">
       <span class="kicker">Kafolat · 7 kunda tayyor</span>
-      <h2>Har hafta tayyor videolar, bitta paketda.</h2>
-      <p class="lead">Har kuni bittadan emas: bir haftalik videolar 7 kun ichida birdan keladi. Kechiksa, 1 ta Reels bepul.</p>
+      <h2>Qanday tartibda ishlaymiz?</h2>
+      <p class="lead">Videolarni har kuni bittadan kutib o'tirmaysiz. Bir haftalik Reels 7 kun ichida bitta paket bo'lib keladi. Kechiksam, 1 ta Reels sizga sovg'a.</p>
     </div>
     <div class="flow">
-      <div><span class="tc">1-kun</span><h3>Suratga olamiz</h3><p>Belgilangan joyda bir haftalik Reels'ni tasvirga tushiramiz.</p></div>
-      <div><span class="tc">Hafta davomida</span><h3>Montaj qilaman</h3><p>Bir haftalik Reels'ni musiqa, rang va kreativ montaj bilan tayyorlayman.</p></div>
-      <div><span class="tc">7-kungacha</span><h3>Hammasini birdan yuboraman</h3><p>Tayyor videolar bitta paketda, Telegram orqali keladi. 2 ta tuzatish bepul.</p></div>
-      <div><span class="tc">Keyingi hafta</span><h3>Foydalanasiz</h3><p>Tayyor videolardan keyingi hafta davomida foydalanasiz.</p></div>
+      <div><span class="tc">1-kun</span><h3>Suratga olamiz</h3><p>Kelishilgan joyda bir haftalik Reels'ni bitta kunda tasvirga tushiramiz.</p></div>
+      <div><span class="tc">Hafta davomida</span><h3>Montaj qilaman</h3><p>Har bir videoni musiqa, rang va kreativ montaj bilan sifatli qilib tayyorlayman.</p></div>
+      <div><span class="tc">7-kungacha</span><h3>Hammasini birdan topshiraman</h3><p>Tayyor videolarning hammasi bitta paketda Telegram orqali keladi. 2 marta tuzatish bepul.</p></div>
+      <div><span class="tc">Keyingi hafta</span><h3>Joylashtirasiz</h3><p>Tayyor videolarni hafta davomida sahifangizga bemalol joylab borasiz.</p></div>
     </div>
     <div class="rhythm">
-      <div><b>Har hafta</b> yangi videolar · 2- va 3-paket</div>
-      <div><b>Har 15 kunda</b> yangi videolar · 1-paket</div>
+      <div><b>Haftada bir marta</b> yangi paket · 2- va 3-paketlarda</div>
+      <div><b>15 kunda bir marta</b> yangi paket · 1-paketda</div>
     </div>
   </div>
 </section>
@@ -677,6 +683,7 @@ footer { padding-block: 26px 40px; color: var(--night-muted); font-size: 0.88rem
     var ul = m.querySelector('ul');
     var copy = ul.cloneNode(true);
     copy.setAttribute('aria-hidden', 'true');
+    copy.querySelectorAll('a').forEach(function (a) { a.tabIndex = -1; });
     m.appendChild(copy);
   });
 
